@@ -5,6 +5,19 @@
 [![e2e-tests](https://github.com/sergeikuz/ai-for-developers-project-386/actions/workflows/e2e.yml/badge.svg)](https://github.com/sergeikuz/ai-for-developers-project-386/actions)
 [![hexlet-check](https://github.com/sergeikuz/ai-for-developers-project-386/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/sergeikuz/ai-for-developers-project-386/actions)
 
+## 📸 Скриншоты
+
+| Главная страница | Каталог событий | Выбор типа встречи |
+|---|---|---|
+| ![Главная страница с календарём и кнопкой «Записаться»](screenshots/01-home.png) | ![Каталог типов событий: встречи на 15 и 30 минут](screenshots/02-book-catalog.png) | ![Страница выбора типа встречи](screenshots/03-book-event-type.png) |
+
+<details>
+<summary><b>Дизайн-референс (Cal.com)</b></summary>
+
+![Cal.com — референс интерфейса](screenshots/cal-com.png)
+
+</details>
+
 ## Stack
 
 - **Frontend:** React 19 + TypeScript + Vite + Mantine + React Query + React Router + dayjs
@@ -213,6 +226,14 @@ E2E-тесты запускаются на каждый push и pull request в 
 - Полный путь бронирования: выбор типа → дата → слот → форма → подтверждение
 - Забронированный слот отображается как "Занято"
 - Админка: бронирование появляется в таблице
+
+### Тесты
+
+**Backend (pytest):** `make backend-test` — 30 тестов: CRUD типов событий, генерация и валидация слотов (рабочие часы, только будни), бронирование (конфликт дублей, прошедшие даты, окно доступности), контрактные тесты соответствия TypeSpec.
+
+**E2E (Playwright):** `make e2e-test` — полный путь бронирования + админка (сценарии выше).
+
+**Все проверки:** `make test` (lint + backend + e2e).
 
 ## Architecture
 
